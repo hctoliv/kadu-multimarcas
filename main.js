@@ -161,7 +161,8 @@
   var salao = $('#salao'), pin = $('#salaoPin'), bar = $('#salaoBar');
   var hz = false, hzDist = 0;
   function sizeSalao() {
-    hz = window.innerWidth > 760 && !RM;
+    hz = window.innerWidth > 760 && window.innerHeight >= 700 && !RM;
+    salao.classList.toggle('flat', !hz);
     if (!hz) { salao.style.height = ''; track.style.transform = ''; return; }
     hzDist = Math.max(0, track.scrollWidth - window.innerWidth);
     salao.style.height = (window.innerHeight + hzDist) + 'px';
@@ -317,7 +318,8 @@
       bar.style.width = (p * 100) + '%';
     }
     var ft = $('.ft').getBoundingClientRect().top;
-    fab.classList.toggle('off', y < vh * 0.6 || ft < vh);
+    var over = [salao, $('#estoque'), $('#proposta')].some(function (el) { var r = el.getBoundingClientRect(); return r.top < vh - 40 && r.bottom > vh - 100; });
+    fab.classList.toggle('off', y < vh * 0.6 || ft < vh || over);
   }
   var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   window.addEventListener('scroll', onScroll, { passive: true });

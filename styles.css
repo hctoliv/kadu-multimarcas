@@ -135,9 +135,9 @@ h2{font-size:clamp(30px,4.6vw,64px)}
 .salao{position:relative;background:var(--ink)}
 .salao__pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px);padding:84px 0 30px}
 .salao__hd{padding:0 var(--pad)}
-.salao__hd h2{font-size:clamp(28px,3.8vw,54px)}
+.salao__hd h2{font-size:clamp(26px,min(3.8vw,6.2svh),54px)}
 .salao__track{display:flex;gap:var(--gap);padding:0 var(--pad);width:max-content;will-change:transform}
-.car{position:relative;width:clamp(290px,34vw,500px);flex:none;background:var(--ink2);border:1px solid #26262a}
+.car{position:relative;width:max(260px,min(clamp(290px,34vw,500px),calc((100svh - 460px) * 1.18)));flex:none;background:var(--ink2);border:1px solid #26262a}
 .car__ph{position:relative;aspect-ratio:1.18;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#2a2a2d}
 .car__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;pointer-events:none}
 .car__ang{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:4px;z-index:2}
@@ -148,14 +148,19 @@ h2{font-size:clamp(30px,4.6vw,64px)}
 .car__mk{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .car__md{font:700 clamp(18px,1.6vw,22px)/1.15 var(--disp)}
 .car__meta{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 13px var(--mono);color:var(--mute)}
-.car__bt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:12px}
+.car__bt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:10px;gap:10px 12px}
 .car__pr{font:700 20px var(--body)}
 .car__pr.c{font-size:15px;color:var(--silver)}
-.car__open{background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;min-height:44px;padding:0 16px;font:600 13px var(--body);cursor:pointer}
+.car__open{white-space:nowrap;background:none;border:1.5px solid rgba(255,255,255,.35);color:#fff;min-height:44px;padding:0 16px;font:600 13px var(--body);cursor:pointer}
 .car__open:hover{background:#fff;color:var(--ink)}
 .car__ctas{display:flex;gap:8px}
 .car__wa{width:44px;height:44px;display:grid;place-items:center;background:#1fa855}
 .car__wa img{filter:brightness(0) invert(1)}
+.salao.flat{height:auto!important}
+.salao.flat .salao__pin{position:static;height:auto;padding:clamp(70px,9vw,110px) 0 60px}
+.salao.flat .salao__track{width:auto;transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--red) #26262a}
+.salao.flat .car{width:clamp(280px,30vw,400px);scroll-snap-align:start}
+.salao.flat .salao__bar{display:none}
 .salao__bar{margin:0 var(--pad);height:2px;background:#26262a}
 .salao__bar span{display:block;height:100%;width:0;background:var(--red)}
 
@@ -367,7 +372,8 @@ h2{font-size:clamp(30px,4.6vw,64px)}
   .salao__pin{position:static;height:auto;padding:80px 0 60px}
   .salao__track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
   .salao__track::-webkit-scrollbar{display:none}
-  .car{width:84vw;scroll-snap-align:center}
+  .car,.salao.flat .car{width:84vw;scroll-snap-align:center}
+  .salao.flat .salao__track{scrollbar-width:none}
   .salao__bar{display:none}
   .salao{height:auto!important}
   .prop__in{grid-template-columns:1fr}
