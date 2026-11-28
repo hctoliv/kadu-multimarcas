@@ -147,7 +147,7 @@
       '<span class="car__ang">' + c.giro.map(function (x, j) { return '<i' + (j ? '' : ' class="on"') + '></i>'; }).join('') + '</span></div>' +
       '<div class="car__tx"><p class="car__mk">' + esc(c.marca) + '</p><h3 class="car__md">' + esc(c.modelo + ' ' + c.versao) + '</h3>' +
       '<p class="car__meta"><span>' + esc(c.ano) + '</span><span>' + esc(kmTx(c)) + '</span><span>' + esc(c.cambio) + '</span></p>' +
-      '<div class="car__bt"><span class="car__pr' + (c.preco ? '' : ' c') + '">' + priceTx(c) + '</span><button class="car__open" type="button" data-k="' + k + '">Ver ficha</button></div></div></article>';
+      '<div class="car__bt"><span class="car__pr' + (c.preco ? '' : ' c') + '">' + priceTx(c) + '</span><span class="car__ctas"><a class="car__wa" href="' + wa(msg(c)) + '" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp sobre o ' + esc(title(c)) + '"><img src="icons/whatsapp.svg" alt="" width="20" height="20"></a><button class="car__open" type="button" data-k="' + k + '">Ver ficha</button></span></div></div></article>';
   }).join('');
   $$('.car__ph', track).forEach(function (ph) {
     var c = CARS[+ph.dataset.k], img = $('img', ph), bars = $$('.car__ang i', ph), pre = false;
@@ -181,11 +181,12 @@
         '<div class="cd__ph"><img src="' + src(c, 2, true) + '" alt="' + esc(title(c) + ' ' + c.ano + ' ' + c.cor) + '" width="384" height="401" loading="lazy"><div class="cd__sel">' + c.selos.slice(0, 2).map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></div>' +
         '<div class="cd__tx"><p class="cd__mk">' + esc(c.marca) + ' · ' + esc(c.cat) + '</p><h3 class="cd__md">' + esc(c.modelo + ' ' + c.versao) + '</h3>' +
         '<p class="cd__meta">' + esc(c.ano) + ' · ' + esc(kmTx(c)) + ' · ' + esc(c.cambio) + '</p>' +
-        '<div class="cd__bt"><span class="cd__pr' + (c.preco ? '' : ' c') + '">' + (c.preco ? brl(c.preco) : 'Preço com a loja') + '</span><span class="cd__go">Ver ficha →</span></div></div></article>';
+        '<p class="cd__pr' + (c.preco ? '' : ' c') + '">' + (c.preco ? brl(c.preco) : 'Preço com a loja') + '</p>' +
+        '<div class="cd__ctas"><a class="cd__wa" href="' + wa(msg(c)) + '" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp sobre o ' + esc(title(c)) + '"><img src="icons/whatsapp.svg" alt="" width="18" height="18">WhatsApp</a><span class="cd__go">Ver ficha</span></div></div></article>';
     }).join('') : '<p class="empty">Nenhum carro com esse filtro agora. Chama no WhatsApp que a gente procura pra você.</p>';
     $$('.cd', grid).forEach(function (el) {
       var c = CARS.filter(function (x) { return x.id === el.dataset.id; })[0];
-      el.addEventListener('click', function () { openFicha(c); });
+      el.addEventListener('click', function (e) { if (e.target.closest('.cd__wa')) return; openFicha(c); });
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFicha(c); } });
     });
   }
@@ -202,26 +203,38 @@
     var fotos = []; for (var i = 1; i <= c.n; i++) fotos.push(i);
     var gi = 0;
     var spec = [['Ano', c.ano], ['Km', kmTx(c)], ['Câmbio', c.cambio], ['Combustível', c.comb || 'Consulte'], ['Cor', c.cor], ['Categoria', c.cat]];
-    fin.innerHTML = '<div class="fg"><div class="fg__main"><img id="fgImg" src="' + src(c, fotos[0]) + '" alt="' + esc(title(c)) + ', foto 1"><button class="fg__nav fg__nav--p" type="button" aria-label="Foto anterior">‹</button><button class="fg__nav fg__nav--n" type="button" aria-label="Próxima foto">›</button><span class="fg__c" id="fgC">1/' + fotos.length + '</span></div>' +
-      '<div class="fg__th">' + fotos.map(function (f, k) { return '<button type="button" class="' + (k ? '' : 'on') + '" aria-label="Foto ' + (k + 1) + '"><img src="' + src(c, f, true) + '" alt="" loading="lazy"></button>'; }).join('') + '</div></div>' +
-      '<div class="fx"><p class="cd__mk">' + esc(c.marca) + ' · ' + esc(c.cat) + '</p><h3>' + esc(c.modelo) + ' <em>' + esc(c.versao) + '</em></h3>' +
-      '<p class="fx__pr' + (c.preco ? '' : ' c') + '">' + (c.preco ? brl(c.preco) : 'Preço com a loja') + '</p>' +
-      '<p class="fx__laudo">✓ Laudo cautelar 100% aprovado</p>' +
-      '<dl>' + spec.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      '<ul>' + c.selos.concat(c.op).map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
-      '<div class="fx__bt"><a class="btn btn--wa" href="' + wa(msg(c)) + '" target="_blank" rel="noopener"><img src="icons/whatsapp.svg" alt="" width="20" height="20">Chamar no WhatsApp</a>' +
-      '<a class="btn btn--red" href="#proposta" data-prop="' + c.id + '">Montar proposta</a>' +
-      '<a class="fx__ig" href="https://ig.me/m/kadumultimarcas" target="_blank" rel="noopener"><img src="icons/instagram-icon.svg" alt="" width="18" height="18">Perguntar no Instagram</a></div></div>';
-    var big = $('#fgImg', fin), th = $$('.fg__th button', fin);
-    var go = function (k) { gi = (k + fotos.length) % fotos.length; big.src = src(c, fotos[gi]); big.alt = title(c) + ', foto ' + (gi + 1); $('#fgC', fin).textContent = (gi + 1) + '/' + fotos.length; th.forEach(function (b, j) { b.classList.toggle('on', j === gi); }); th[gi].scrollIntoView({ block: 'nearest', inline: 'center' }); };
+    fin.innerHTML =
+      '<div class="fg">' +
+        '<div class="fg__track" id="fgTrack">' + fotos.map(function (f, k) { return '<img src="' + src(c, f) + '" alt="' + esc(title(c)) + ', foto ' + (k + 1) + ' de ' + fotos.length + '"' + (k > 1 ? ' loading="lazy"' : '') + '>'; }).join('') + '</div>' +
+        '<button class="fg__nav fg__nav--p" type="button" aria-label="Foto anterior">‹</button><button class="fg__nav fg__nav--n" type="button" aria-label="Próxima foto">›</button>' +
+        '<span class="fg__c" id="fgC">1/' + fotos.length + '</span>' +
+        '<div class="fg__th">' + fotos.map(function (f, k) { return '<button type="button" class="' + (k ? '' : 'on') + '" aria-label="Ver foto ' + (k + 1) + '"><img src="' + src(c, f, true) + '" alt="" loading="lazy"></button>'; }).join('') + '</div>' +
+      '</div>' +
+      '<div class="fx">' +
+        '<div class="fx__card">' +
+          '<p class="fx__mk">' + esc(c.marca) + ' · ' + esc(c.cat) + '</p>' +
+          '<h3 class="fx__t" id="fichaT">' + esc(c.modelo) + ' <em>' + esc(c.versao) + '</em></h3>' +
+          '<div class="fx__prrow"><p class="fx__pr' + (c.preco ? '' : ' c') + '">' + (c.preco ? brl(c.preco) : 'Preço com a loja') + '</p><span class="fx__laudo">✓ Laudo cautelar aprovado</span></div>' +
+          '<dl class="fx__spec">' + spec.map(function (s) { return '<div><dt>' + s[0] + '</dt><dd>' + esc(s[1]) + '</dd></div>'; }).join('') + '</dl>' +
+        '</div>' +
+        '<p class="fx__h">Destaques</p><ul class="fx__sel">' + c.selos.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
+        '<p class="fx__h">Itens</p><ul class="fx__op">' + c.op.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
+        '<div class="fx__more"><a href="#proposta" data-prop="' + c.id + '">Montar proposta com entrada e troca →</a><a href="https://ig.me/m/kadumultimarcas" target="_blank" rel="noopener">Perguntar no Instagram →</a></div>' +
+      '</div>' +
+      '<div class="fx__cta"><div class="fx__ctatx"><b>' + esc(c.modelo + ' ' + c.ano) + '</b><span>' + (c.preco ? brl(c.preco) : 'Preço com a loja') + '</span></div>' +
+        '<a class="btn btn--wa" href="' + wa(msg(c)) + '" target="_blank" rel="noopener"><img src="icons/whatsapp.svg" alt="" width="20" height="20">Quero esse carro</a></div>';
+    dlg.setAttribute('aria-labelledby', 'fichaT');
+    var tr = $('#fgTrack', fin), th = $$('.fg__th button', fin), cEl = $('#fgC', fin);
+    var go = function (k) { gi = (k + fotos.length) % fotos.length; tr.scrollTo({ left: gi * tr.clientWidth, behavior: RM ? 'auto' : 'smooth' }); };
+    var mark = function (k) { gi = k; cEl.textContent = (k + 1) + '/' + fotos.length; th.forEach(function (b, j) { b.classList.toggle('on', j === k); }); var t = th[k]; t.parentNode.scrollTo({ left: t.offsetLeft - t.parentNode.clientWidth / 2 + t.offsetWidth / 2, behavior: 'smooth' }); };
+    var sct; tr.addEventListener('scroll', function () { clearTimeout(sct); sct = setTimeout(function () { var k = Math.round(tr.scrollLeft / tr.clientWidth); if (k !== gi || cEl.textContent.indexOf(k + 1 + '/') !== 0) mark(k); }, 60); }, { passive: true });
     th.forEach(function (b, j) { b.addEventListener('click', function () { go(j); }); });
     $('.fg__nav--p', fin).addEventListener('click', function () { go(gi - 1); });
     $('.fg__nav--n', fin).addEventListener('click', function () { go(gi + 1); });
-    var tx0 = null; big.addEventListener('touchstart', function (e) { tx0 = e.touches[0].clientX; }, { passive: true });
-    big.addEventListener('touchend', function (e) { if (tx0 === null) return; var d = e.changedTouches[0].clientX - tx0; if (Math.abs(d) > 40) go(gi + (d < 0 ? 1 : -1)); tx0 = null; });
     $('[data-prop]', fin).addEventListener('click', function () { dlg.close(); pCar.value = c.id; upd(); });
     dlg.onkeydown = function (e) { if (e.key === 'ArrowRight') go(gi + 1); if (e.key === 'ArrowLeft') go(gi - 1); };
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    fin.scrollTop = 0; tr.scrollLeft = 0;
     document.documentElement.style.overflow = 'hidden';
   }
   $('#fichaX').addEventListener('click', function () { dlg.close(); });
