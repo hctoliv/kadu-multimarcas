@@ -60,7 +60,7 @@
     var close = function () {
       if (done) return; done = true; clearInterval(tm); nEl.textContent = 25;
       intro.classList.add('out'); document.documentElement.style.overflow = '';
-      setTimeout(ready, 250); setTimeout(function () { intro.classList.add('gone'); }, 1000);
+      setTimeout(ready, 450); setTimeout(function () { intro.classList.add('gone'); }, 1250);
     };
     setTimeout(close, 2600);
     intro.addEventListener('click', close);

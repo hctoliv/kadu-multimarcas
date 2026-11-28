@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoDealer","name":"Kadu Multimarcas","image":"img/fachada.webp","telephone":"+55 11 97274-4274",
 "address":{"@type":"PostalAddress","streetAddress":"Av. Washington Luís, 603","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"04662-001","addressCountry":"BR"},
@@ -27,9 +27,13 @@
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
-  <svg class="intro__hex" viewBox="0 0 480 258"><path d="M60 6 H420 L474 129 L420 252 H60 L6 129 Z"/></svg>
-  <img class="intro__logo" src="img/logo-480.png" alt="" width="480" height="258">
-  <p class="intro__count"><b id="introN">0</b> anos de salão</p>
+  <div class="intro__in">
+    <div class="intro__mark">
+      <svg class="intro__hex" viewBox="0 0 480 258" aria-hidden="true"><path d="M240 3 L477 63 V192 L240 255 L3 192 V63 Z"/></svg>
+      <img class="intro__logo" src="img/logo-480.png" alt="" width="480" height="258">
+    </div>
+    <p class="intro__count"><b id="introN">0</b> anos de salão</p>
+  </div>
   <span class="intro__door intro__door--a"></span><span class="intro__door intro__door--b"></span>
   <button class="intro__skip" type="button">pular</button>
 </div>
@@ -248,6 +252,6 @@
   <div class="ficha__in" id="fichaIn"></div>
 </dialog>
 
-<script src="main.js?v=3"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>
