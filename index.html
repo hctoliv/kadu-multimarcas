@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kadu Multimarcas | Seminovos na Av. Washington Luís, Santo Amaro, SP</title>
+<meta name="description" content="Kadu Multimarcas: 25 anos vendendo seminovos com laudo cautelar aprovado. Av. Washington Luís, 603, Santo Amaro, São Paulo. Seg a sex 8h às 18h, sáb 8h às 13h. WhatsApp (11) 97274-4274.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Kadu Multimarcas | Seu próximo carro está na Kadu">
+<meta property="og:description" content="Seminovos com laudo cautelar aprovado, fotos reais do salão e atendimento direto no WhatsApp. Santo Amaro, SP.">
+<meta property="og:image" content="img/car/zrv-02.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo-480.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoDealer","name":"Kadu Multimarcas","image":"img/fachada.webp","telephone":"+55 11 97274-4274",
+"address":{"@type":"PostalAddress","streetAddress":"Av. Washington Luís, 603","addressLocality":"São Paulo","addressRegion":"SP","postalCode":"04662-001","addressCountry":"BR"},
+"geo":{"@type":"GeoCoordinates","latitude":-23.6586882,"longitude":-46.6990645},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"18:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"08:00","closes":"13:00"}],
+"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.6","reviewCount":"29","bestRating":"5"},
+"sameAs":["https://www.instagram.com/kadumultimarcas/"]}
+</script>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="intro__hex" viewBox="0 0 480 258"><path d="M60 6 H420 L474 129 L420 252 H60 L6 129 Z"/></svg>
+  <img class="intro__logo" src="img/logo-480.png" alt="" width="480" height="258">
+  <p class="intro__count"><b id="introN">0</b> anos de salão</p>
+  <span class="intro__door intro__door--a"></span><span class="intro__door intro__door--b"></span>
+  <button class="intro__skip" type="button">pular</button>
+</div>
+
+<header class="hd" id="hd">
+  <a class="hd__logo" href="#topo" aria-label="Kadu Multimarcas, início"><img src="img/logo-480.png" alt="Kadu Multimarcas" width="480" height="258"></a>
+  <nav class="hd__nav" id="nav" aria-label="Seções">
+    <a href="#salao">O salão</a>
+    <a href="#estoque">Estoque</a>
+    <a href="#proposta">Proposta</a>
+    <a href="#venda">Vender meu carro</a>
+    <a href="#visite">Visite</a>
+  </nav>
+  <a class="hd__wa" href="#" data-wa="Olá! Vim pelo site da Kadu Multimarcas."><img src="icons/whatsapp.svg" alt="" width="18" height="18"><span>(11) 97274-4274</span></a>
+  <button class="hd__burger" id="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</header>
+
+<main id="topo">
+
+<section class="hero" id="hero">
+  <div class="hero__wall" aria-hidden="true"><span>KADU</span></div>
+  <div class="hero__copy">
+    <p class="kick"><i></i>Santo Amaro · Zona Sul de SP</p>
+    <h1 class="hero__t"><span class="ln"><span>Seu próximo</span></span><span class="ln"><span>carro está</span></span><span class="ln"><span>na <em>Kadu.</em></span></span></h1>
+    <p class="hero__lead">25 anos vendendo seminovos escolhidos a dedo, com laudo cautelar aprovado e foto real de cada carro no nosso salão.</p>
+    <div class="hero__cta">
+      <a class="btn btn--red" href="#estoque">Ver o estoque</a>
+      <a class="btn btn--line" href="#" data-wa="Olá! Vim pelo site e quero saber dos carros disponíveis.">Chamar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="stage__hex" id="stageHex" tabindex="0" aria-label="Carro em destaque. Arraste para girar.">
+      <img id="stageImg" src="img/car/zrv-02.webp" alt="" width="864" height="902" fetchpriority="high">
+      <img id="stageImg2" src="img/car/zrv-02.webp" alt="" width="864" height="902" aria-hidden="true">
+      <svg class="stage__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polygon points="12,0 88,0 100,50 88,100 12,100 0,50"/></svg>
+      <span class="stage__drag" aria-hidden="true">← arraste pra girar →</span>
+    </div>
+    <div class="ticket" id="ticket">
+      <p class="ticket__mk" id="tkMk">Honda</p>
+      <p class="ticket__md" id="tkMd">ZR-V Touring 2.0</p>
+      <p class="ticket__row"><span id="tkAno">2024</span><span id="tkKm">22.900 km</span><b id="tkPr">Consulte</b></p>
+      <button class="ticket__go" id="tkGo" type="button">Ver ficha</button>
+    </div>
+    <div class="stage__dots" id="stageDots" role="tablist" aria-label="Escolher carro em destaque"></div>
+  </div>
+  <a class="hero__scroll" href="#manifesto" aria-label="Rolar"><span></span></a>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band__in" id="band">
+  <span>Laudo cautelar 100% aprovado</span><span>Único dono</span><span>Abaixo da FIPE</span><span>Troca com avaliação na hora</span><span>Financiamento</span><span>25 anos de mercado</span>
+</div></div>
+
+<section class="manifesto" id="manifesto">
+  <p class="kick kick--dk"><i></i>Por que a Kadu</p>
+  <p class="manifesto__t" id="manif">Há 25 anos a gente faz do mesmo jeito: escolhe bem o carro, faz o laudo, revisa o que precisa e mostra tudo antes de você fechar. Transparência em cada negócio.</p>
+  <div class="nums">
+    <div><b data-count="25">0</b><span>anos no mercado automotivo</span></div>
+    <div><b data-count="4.6" data-dec="1">0</b><span>nota no Google, 29 avaliações</span></div>
+    <div><b data-count="100" data-suf="%">0</b><span>dos carros com laudo cautelar aprovado</span></div>
+    <div><b id="numCars" data-count="8">0</b><span>carros no salão agora</span></div>
+  </div>
+</section>
+
+<section class="salao" id="salao">
+  <div class="salao__pin" id="salaoPin">
+    <header class="salao__hd">
+      <p class="kick"><i></i>O salão</p>
+      <h2>Passeia pelo salão.<br><em>Arrasta o carro pra girar.</em></h2>
+    </header>
+    <div class="salao__track" id="salaoTrack"></div>
+    <div class="salao__bar"><span id="salaoBar"></span></div>
+  </div>
+</section>
+
+<section class="est" id="estoque">
+  <header class="sec-hd">
+    <p class="kick kick--dk"><i></i>Estoque</p>
+    <h2>Todos os carros <em>disponíveis</em></h2>
+    <p class="sec-hd__p">Fotos reais do salão. Atualizado em <span id="upd">28/11/2026</span>. Chegou carro novo? Sai primeiro no <a href="https://www.instagram.com/kadumultimarcas/" target="_blank" rel="noopener">@kadumultimarcas</a>.</p>
+  </header>
+  <div class="flt" id="flt">
+    <div class="flt__chips" role="group" aria-label="Categoria">
+      <button type="button" class="on" data-cat="">Todos</button>
+      <button type="button" data-cat="SUV">SUV</button>
+      <button type="button" data-cat="Sedã">Sedã</button>
+      <button type="button" data-cat="Hatch">Hatch</button>
+    </div>
+    <label class="flt__tg"><input type="checkbox" id="fAuto"> Só automático</label>
+    <label class="flt__sel"><span class="sr">Ordenar</span>
+      <select id="fOrd"><option value="novo">Mais novos</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="prop" id="proposta">
+  <div class="prop__in">
+    <div class="prop__tx">
+      <p class="kick"><i></i>Monte sua proposta</p>
+      <h2>Escolhe o carro.<br><em>A gente faz a conta.</em></h2>
+      <p>Diz quanto dá de entrada, se tem carro na troca e em quantas vezes quer pagar. A proposta chega pronta no WhatsApp da loja.</p>
+    </div>
+    <form class="prop__f" id="propF">
+      <label class="fld"><span>Carro</span><select id="pCar"></select></label>
+      <label class="fld"><span>Entrada <b id="pEntV">R$ 20.000</b></span><input type="range" id="pEnt" min="0" max="150000" step="1000" value="20000"></label>
+      <fieldset class="fld"><legend>Parcelas</legend>
+        <div class="seg" id="pParc"><button type="button" data-v="24">24x</button><button type="button" data-v="36">36x</button><button type="button" class="on" data-v="48">48x</button><button type="button" data-v="60">60x</button><button type="button" data-v="0">À vista</button></div>
+      </fieldset>
+      <label class="fld fld--chk"><input type="checkbox" id="pTroca"> Tenho carro pra dar na troca</label>
+      <label class="fld" id="pTrocaBox" hidden><span>Qual carro e ano?</span><input type="text" id="pTrocaTx" placeholder="Ex.: Onix 2019, 60 mil km" autocomplete="off"></label>
+    </form>
+    <aside class="plate" aria-live="polite">
+      <div class="plate__top"><img src="img/logo-480.png" alt="" width="480" height="258"><span>Proposta</span></div>
+      <img class="plate__img" id="plImg" src="img/car/zrv-02-t.webp" alt="" width="384" height="401">
+      <p class="plate__car" id="plCar">Honda ZR-V Touring 2.0 2024</p>
+      <dl class="plate__dl">
+        <div><dt>Preço</dt><dd id="plPr">Consulte</dd></div>
+        <div><dt>Entrada</dt><dd id="plEnt">R$ 20.000</dd></div>
+        <div><dt>Pagamento</dt><dd id="plParc">Financiar em 48x</dd></div>
+        <div><dt>Troca</dt><dd id="plTroca">Sem troca</dd></div>
+      </dl>
+      <a class="btn btn--wa" id="plGo" href="#" target="_blank" rel="noopener"><img src="icons/whatsapp.svg" alt="" width="20" height="20">Mandar proposta</a>
+    </aside>
+  </div>
+</section>
+
+<section class="venda" id="venda">
+  <div class="venda__ph">
+    <img src="img/car/tiggo8-02.webp" alt="Chery Tiggo 8 Pro Hybrid azul no salão da Kadu" width="864" height="902" loading="lazy">
+    <span class="stamp">Vendido</span>
+  </div>
+  <div class="venda__tx">
+    <p class="kick kick--dk"><i></i>Acabou de sair do salão</p>
+    <h2>Esse já foi.<br><em>O seu pode ser o próximo.</em></h2>
+    <p>Tiggo 8 Pro Hybrid, vendido. Tem carro pra vender ou trocar? Manda o modelo, o ano e a quilometragem que a gente avalia e responde no WhatsApp.</p>
+    <form class="venda__f" id="vendaF">
+      <input type="text" id="vMod" placeholder="Modelo e versão" aria-label="Modelo e versão" autocomplete="off">
+      <input type="text" id="vAno" placeholder="Ano" aria-label="Ano" inputmode="numeric" autocomplete="off">
+      <input type="text" id="vKm" placeholder="Km rodados" aria-label="Quilometragem" inputmode="numeric" autocomplete="off">
+      <button class="btn btn--red" type="submit">Pedir avaliação</button>
+    </form>
+  </div>
+</section>
+
+<section class="como">
+  <header class="sec-hd sec-hd--lt">
+    <p class="kick"><i></i>Como é comprar aqui</p>
+    <h2>Do salão pra sua garagem <em>em 4 passos</em></h2>
+  </header>
+  <ol class="como__l">
+    <li><b>01</b><h3>Escolhe</h3><p>Pelo site, pelo Instagram ou passeando no salão da Washington Luís.</p></li>
+    <li><b>02</b><h3>Confere</h3><p>Laudo cautelar aprovado e histórico do carro na mesa, antes de qualquer papel.</p></li>
+    <li><b>03</b><h3>Negocia</h3><p>Entrada, troca e financiamento, tudo resolvido aqui mesmo.</p></li>
+    <li><b>04</b><h3>Sai rodando</h3><p>Carro revisado, documentação em ordem e a gente do lado depois da venda.</p></li>
+  </ol>
+</section>
+
+<section class="rev">
+  <div class="rev__score">
+    <b>4,6</b><span class="stars" aria-hidden="true">★★★★★</span>
+    <p>29 avaliações no Google</p>
+    <a href="https://www.google.com/maps/place/Kadu+Multimarcas/@-23.6586882,-46.6990645,17z" target="_blank" rel="noopener">Ver no Google →</a>
+  </div>
+  <div class="rev__l">
+    <blockquote><p>Antes de colocar o carro à venda eles fazem laudo pericial, todas as revisões e manutenções necessárias pra deixar o carro zerado.</p><cite>Camila Lopes</cite></blockquote>
+    <blockquote><p>Já comprei e troquei mais de 5 carros na Kadu ao longo de 10 anos. Recomendo!</p><cite>Octavio Pinheiro</cite></blockquote>
+    <blockquote><p>Loja de confiança, deixei meu carro pra vender e fiz uma troca com muita eficiência.</p><cite>Ricelli Scuissiatto</cite></blockquote>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <header class="sec-hd">
+    <p class="kick kick--dk"><i></i>Dúvidas</p>
+    <h2>Perguntas <em>frequentes</em></h2>
+  </header>
+  <div class="faq__l">
+    <details><summary>Os carros têm laudo cautelar?</summary><p>Sim. Todo carro do salão passa por laudo cautelar antes de ir à venda, e você vê o laudo antes de fechar.</p></details>
+    <details><summary>Aceitam meu carro na troca?</summary><p>Aceitamos. Manda modelo, ano e quilometragem pelo WhatsApp, ou traz na loja pra avaliação.</p></details>
+    <details><summary>Dá pra financiar?</summary><p>Dá. Monte sua proposta aqui no site com a entrada e o número de parcelas e a loja responde com a simulação.</p></details>
+    <details><summary>Os preços do site são os finais?</summary><p>São os preços anunciados no Instagram da loja. Condições, troca e financiamento são combinados direto com a Kadu.</p></details>
+    <details><summary>Qual o horário da loja?</summary><p>Segunda a sexta, das 8h às 18h. Sábado, das 8h às 13h. Domingo fechado.</p></details>
+  </div>
+</section>
+
+<section class="visite" id="visite">
+  <div class="visite__ph"><img src="img/fachada.webp" alt="Fachada da Kadu Multimarcas na Av. Washington Luís, 603" width="1536" height="1152" loading="lazy"></div>
+  <div class="visite__tx">
+    <p class="kick"><i></i>Visite o salão</p>
+    <h2>Av. Washington Luís, <em>603</em></h2>
+    <p class="open" id="open"><i></i><span>Confira o horário</span></p>
+    <dl class="visite__dl">
+      <div><dt>Endereço</dt><dd>Av. Washington Luís, 603<br>Santo Amaro, São Paulo, SP · 04662-001</dd></div>
+      <div><dt>Horário</dt><dd>Seg a sex, 8h às 18h<br>Sábado, 8h às 13h · Domingo fechado</dd></div>
+      <div><dt>WhatsApp</dt><dd><a href="#" data-wa="Olá! Vim pelo site da Kadu Multimarcas.">(11) 97274-4274</a></dd></div>
+    </dl>
+    <div class="hero__cta">
+      <a class="btn btn--red" href="https://www.google.com/maps/dir/?api=1&destination=Kadu+Multimarcas+Av.+Washington+Lu%C3%ADs+603+S%C3%A3o+Paulo" target="_blank" rel="noopener">Como chegar</a>
+      <a class="btn btn--line" href="https://www.instagram.com/kadumultimarcas/" target="_blank" rel="noopener">@kadumultimarcas</a>
+    </div>
+  </div>
+  <div class="visite__map" id="map" data-src="https://maps.google.com/maps?q=Kadu%20Multimarcas%2C%20Av.%20Washington%20Lu%C3%ADs%20603%2C%20S%C3%A3o%20Paulo&z=16&output=embed"></div>
+</section>
+
+</main>
+
+<footer class="ft">
+  <img src="img/logo-480.png" alt="Kadu Multimarcas" width="480" height="258" loading="lazy">
+  <p>Av. Washington Luís, 603 · Santo Amaro, São Paulo, SP · (11) 97274-4274</p>
+  <p class="ft__s">Fotos reais da loja e dos carros. Preço e condições direto com a Kadu Multimarcas.</p>
+</footer>
+
+<a class="fab" href="#" data-wa="Olá! Vim pelo site da Kadu Multimarcas." aria-label="Chamar no WhatsApp"><img src="icons/whatsapp.svg" alt="" width="26" height="26"></a>
+
+<dialog class="ficha" id="ficha">
+  <button class="ficha__x" type="button" id="fichaX" aria-label="Fechar">×</button>
+  <div class="ficha__in" id="fichaIn"></div>
+</dialog>
+
+<script src="main.js?v=3"></script>
+</body>
+</html>
